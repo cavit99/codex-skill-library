@@ -5,7 +5,7 @@ description: Configures Python projects with modern tooling (uv, ruff, ty). Use 
 
 # Modern Python
 
-Guide for modern Python tooling and best practices.
+Guide for modern Python tooling and best practices, based on [trailofbits/cookiecutter-python](https://github.com/trailofbits/cookiecutter-python).
 
 ## When to Use This Skill
 
@@ -40,6 +40,28 @@ Guide for modern Python tooling and best practices.
 - Always use `uv add` and `uv remove` to manage dependencies
 - Never manually activate or manage virtual environments—use `uv run` for all commands
 - Use `[dependency-groups]` for dev/test/docs dependencies, not `[project.optional-dependencies]`
+
+## Legacy Command Mapping
+
+The upstream plugin enforces these rules with PATH shims for `python`, `pip`, `pipx`, and `uv`. Codex supports plugin hooks too, but this standalone skill does not activate hooks by itself. To enforce these mappings automatically in Codex, install or build a plugin wrapper that provides `hooks/hooks.json`, `hooks/setup-shims.sh`, and the shim executables; otherwise apply the mapping manually:
+
+| Legacy command | Use instead |
+|----------------|-------------|
+| `python ...` | `uv run python ...` |
+| `python -m module` | `uv run python -m module` |
+| `python -m pip` | `uv add` / `uv remove` |
+| `pip install pkg` | `uv add pkg` or `uv run --with pkg` |
+| `pip uninstall pkg` | `uv remove pkg` |
+| `pip freeze` | `uv export` |
+| `uv pip ...` | `uv add` / `uv remove` / `uv sync` |
+| `pipx install <pkg>` | `uv tool install <pkg>` |
+| `pipx run <pkg>` | `uvx <pkg>` |
+| `pipx uninstall <pkg>` | `uv tool uninstall <pkg>` |
+| `pipx upgrade <pkg>` | `uv tool upgrade <pkg>` |
+| `pipx upgrade-all` | `uv tool upgrade --all` |
+| `pipx ensurepath` | `uv tool update-shell` |
+| `pipx inject <pkg> <dep>` | `uv tool install --with <dep> <pkg>` |
+| `pipx list` | `uv tool list` |
 
 ## Decision Tree
 
