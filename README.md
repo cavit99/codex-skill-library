@@ -1,27 +1,32 @@
-# Codex Trail of Bits Skill Ports
+# Codex Skill Library
 
-This repository contains Codex-adapted versions of selected skills from the Claude-oriented `trailofbits/skills` ecosystem.
+This repository contains Codex-compatible skills, helpers, and references for practical engineering workflows.
+
+It includes a mix of:
+
+- adapted skills inspired by existing ecosystems such as Trail of Bits
+- Codex-native skills developed directly in this repo
+- helper scripts and references that make the skills usable in real workflows
 
 ## Included skills
 
 - `audit-context-building`
+- `aws-remote-login`
 - `gh-cli`
 - `mlx`
 - `modern-python`
 - `polymarket-api`
 
-These were built as Codex-compatible `SKILL.md`-first ports while preserving the practical utility of the original Claude plugin workflows.
+These are maintained as Codex-compatible, `SKILL.md`-first skills with supporting scripts and references where useful.
 
-## Notes on provenance
+## Provenance
 
-The `gh-cli` skill started from ideas in:
-https://github.com/trailofbits/skills/tree/main/plugins/gh-cli
-
-`audit-context-building` and `modern-python` are also adapted to match Codex skill conventions.
-
-The `mlx` skill is a current-source MLX / MLX-LM Codex skill focused on Apple
-silicon workflows, runtime validation, porting checks, and local model
-verification.
+- `gh-cli`: adapted from ideas in the Trail of Bits skills ecosystem
+- `audit-context-building`: adapted for Codex skill conventions
+- `aws-remote-login`: original Codex skill for durable AWS CLI remote login with `tmux`/`screen`
+- `modern-python`: adapted for Codex skill conventions
+- `mlx`: original Codex skill in this repo for MLX / MLX-LM validation and porting
+- `polymarket-api`: original Codex skill in this repo for Polymarket API routing and usage guidance
 
 ## Usage
 
@@ -29,15 +34,15 @@ Install directly from this repo with the Codex skill installer:
 
 ```bash
 python3 ~/.codex/skills/.system/skill-installer/scripts/install-skill-from-github.py \
-  --repo cavit99/codex-trailofbits-skill-ports \
-  --path audit-context-building gh-cli mlx modern-python polymarket-api
+  --repo cavit99/codex-skill-library \
+  --path audit-context-building aws-remote-login gh-cli mlx modern-python polymarket-api
 ```
 
 (Use `--path` values as needed for a subset.)
 
 ## Sync helper
 
-This repo stores the source of truth for skill ports. Use this helper to keep your local Codex skills directory in sync with the repo:
+This repo stores the source of truth for these Codex skills. Use this helper to keep your local Codex skills directory in sync with the repo:
 
 ```bash
 ./scripts/sync-skills.sh [options]

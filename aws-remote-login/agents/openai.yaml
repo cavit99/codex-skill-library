@@ -1,0 +1,4 @@
+interface:
+  display_name: "AWS Remote Login"
+  short_description: "Durable AWS CLI remote login flow"
+  default_prompt: "Use $aws-remote-login to start AWS CLI remote login in a durable terminal session."
